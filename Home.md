@@ -1,1 +1,1 @@
-Welcome to the carbonusageproject wiki!
+You can use the REST API to store and retrieve carbon usage data.
