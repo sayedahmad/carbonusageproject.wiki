@@ -39,3 +39,6 @@ The `usage/` endpoint can also be sorted in ascending and descending order in th
 * `usage/?sort=desc` for descending the usage_at the field.
 * `usage/?startdate=date&enddate=date` used for filtering on the date field.
 
+# Usage_type data is preloaded
+I have created a JSON file `preloadUType.json` in the usage app. Within the file, we have five objects of usage_type entity. By building and running the docker container the JSON file is executed and the data is loaded to the entity.
+
