@@ -22,10 +22,10 @@ The base URL for the REST API is `http://localhost:8080/api/`. The API has the f
 | usage/type/add/ | POST| add a new type with post method |
 | usage/type/update/id/| PUT| updates a specific usageType record|
 | usage/type/delete/id/| DELETE| deletes a specific usageType record|
-| user/| GET | returns a list of user records |
-| user/add| POST| adds a user object with post method |
-| user/update/id/ |PUT|  update a specific user with put method |
-| user/delete/id/ |DELETE|  delete a specific user with delete method |
+| user/| GET | returns a list of user records. Only `superuser` can access this endpoint |
+| user/add| POST| adds a user object with post method. Only `superuser` can access this endpoint |
+| user/update/id/ |PUT|  update a specific user with put method. Only `superuser` can access this endpoint |
+| user/delete/id/ |DELETE|  delete a specific user with delete method. Only `superuser` can access this endpoint |
 
 # Authentication
 * Django Rest Framework simple JWT token authentication enables users to access resources with tokens. Users need to login first and receive the refresh and access tokens to access the endpoints.
