@@ -29,7 +29,7 @@ The base URL for the REST API is `http://localhost:8080/api/`. The API has the f
 
 # Authentication
 * Django Rest Framework simple JWT token authentication enables users to access resources with tokens. Users need to login first and receive the refresh and access tokens to access the endpoints.
- * We can also login to django admin page via [http/localhost:8080/admin](http/localhost:8080/admin)
+ * We can also login to django admin page via [http://localhost:8080/admin](http://localhost:8080/admin)
 
 # Pagination
 The API uses pagination with ten results per page. a link is generated to the next and previous pages. A total count of records is also shown on the page.
