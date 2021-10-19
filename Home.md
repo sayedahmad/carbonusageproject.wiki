@@ -12,7 +12,7 @@ The base URL for the REST API is `http://localhost:8080/api/`. The API has the f
 
 | Endpoint      | Description |
 | ----------- | ----------- |
-| token/      | With the help of this endpoint you can log in with the users that are already created in the system. once you provide your `username` and `password` in a JSON format, you can send the data with `post` method. the API will respond with `refresh` and `access` tokens. use the access token to access other endpoints. once the access token is expired you can get another one with a refresh token.        |
+| token/      | Method: Post. With the help of this endpoint you can log in with the users that are already created in the system. once you provide your `username` and `password` in a JSON format, you can send the data with `post` method. the API will respond with `refresh` and `access` tokens. use the access token to access other endpoints. once the access token is expired you can get another one with a refresh token.        |
 | token/refresh/   | Refresh endpoint accepts only post request. you can send your { "refresh":"refresh token"}  object to the endpoint. it will respond with a new access token.  if the refresh token is invalidated then you need to relogin.  | 
 |usage/ | is a get endpoint that will return a list of carbon usage objects. |
 | usage/add/| requires post method to add a new object of carbon usage data|
