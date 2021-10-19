@@ -6,7 +6,7 @@ The base URL for the REST API is `http://localhost:8080/api/`. The API has the f
 
 * Note: All endpoints are protected and only authenticated users are allowed to access the endpoints. First, you need to create a `superuser` (see [Readme](https://github.com/ssahim/carbonusageproject)) and the superuser will be able to create other users. You need to log in via `token/` endpoint to get the access token. which will later be used to access other endpoints.
 
-| Endpoint      | Descriptoin |
+| Endpoint      | Description |
 | ----------- | ----------- |
-| token/      | With the help of this endpoint you can login with the users that are already created in the system. once you provide your `username` and `password` in a json format, you can send the data with `post` method. the API will respond with `refresh` and `access` tokens. use access token to access other endpoints. once the access token is expired you can get another one with refresh token.        |
-| token/refresh/   | Refresh endpoint accepts only post request. you can send your { "refresh":"refresh token"}  object to the endpoint. it will respond with a new access token.    | 
+| token/      | With the help of this endpoint you can log in with the users that are already created in the system. once you provide your `username` and `password` in a JSON format, you can send the data with `post` method. the API will respond with `refresh` and `access` tokens. use the access token to access other endpoints. once the access token is expired you can get another one with a refresh token.        |
+| token/refresh/   | Refresh endpoint accepts only post request. you can send your { "refresh":"refresh token"}  object to the endpoint. it will respond with a new access token.  if refresh token is invalidated then you need to relogin  | 
