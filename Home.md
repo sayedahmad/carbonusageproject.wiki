@@ -1,6 +1,10 @@
 # Introducation 
 You can use the REST API to store and retrieve carbon usage data. The API is already configured in a docker container. You only need to run the container and consume the endpoints.
 
+# Database Schema
+
+
+
 # Resources
 The base URL for the REST API is `http://localhost:8080/api/`. The API has the following endpoints:
 
