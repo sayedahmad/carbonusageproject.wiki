@@ -10,28 +10,29 @@ The base URL for the REST API is `http://localhost:8080/api/`. The API has the f
 
 * Note: All endpoints are protected and only authenticated users are allowed to access the endpoints. First, you need to create a `superuser` (see [Readme](https://github.com/ssahim/carbonusageproject)) and the superuser will be able to create other users. You need to log in via `token/` endpoint to get the access token. which will later be used to access other endpoints.
 
-| Endpoint      | Description |
-| ----------- | ----------- |
-| token/      | Method: Post. With the help of this endpoint you can log in with the users that are already created in the system. once you provide your `username` and `password` in a JSON format, you can send the data with `post` method. the API will respond with `refresh` and `access` tokens. use the access token to access other endpoints. once the access token is expired you can get another one with a refresh token.        |
-| token/refresh/   | Refresh endpoint accepts only post request. you can send your { "refresh":"refresh token"}  object to the endpoint. it will respond with a new access token.  if the refresh token is invalidated then you need to relogin.  | 
-|usage/ | is a get endpoint that will return a list of carbon usage objects. |
-| usage/add/| requires post method to add a new object of carbon usage data|
-| usage/update/id/ | updates a specific record with put method.|
-| usage/delete/id/ | deletes a specific record with delete method. |
-|usage/type/ | returns a list of usageType objects. |
-| usage/type/add/ | add a new type with post method |
-| usage/type/update/id/| updates a specific usageType record|
-| usage/type/delete/id/| deletes a specific usageType record|
-| user/| returns a list of user records |
-| user/add| adds a user object with post method |
-| user/update/id/ | update a specific user with put method |
-| user/delete/id/ | delete a specific user with delete method |
+| Endpoint     | Method| Description |
+| ----------- | ----------- |---------|
+| token/      | POST| With the help of this endpoint you can log in with the users that are already created in the system. once you provide your `username` and `password` in a JSON format, you can send the data with `post` method. the API will respond with `refresh` and `access` tokens. use the access token to access other endpoints. once the access token is expired you can get another one with a refresh token.        |
+| token/refresh/   | POST| Refresh endpoint accepts only post request. you can send your { "refresh":"refresh token"}  object to the endpoint. it will respond with a new access token.  if the refresh token is invalidated then you need to relogin.  | 
+|usage/ | GET| is a get endpoint that will return a list of carbon usage objects. |
+| usage/add/|POST| requires post method to add a new object of carbon usage data|
+| usage/update/id/ | PUT| updates a specific record with put method.|
+| usage/delete/id/ | DELETE| deletes a specific record with delete method. |
+|usage/type/ | GET| returns a list of usageType objects. |
+| usage/type/add/ | POST| add a new type with post method |
+| usage/type/update/id/| PUT| updates a specific usageType record|
+| usage/type/delete/id/| DELETE| deletes a specific usageType record|
+| user/| GET | returns a list of user records |
+| user/add| POST| adds a user object with post method |
+| user/update/id/ |PUT|  update a specific user with put method |
+| user/delete/id/ |DELETE|  delete a specific user with delete method |
 
 # Authentication
-* Django Rest Framework simple JWT token authentication enables users to access resources with tokens. Users needs to login first and receive the refresh and access tokens to access the endpoints.
+* Django Rest Framework simple JWT token authentication enables users to access resources with tokens. Users need to login first and receive the refresh and access tokens to access the endpoints.
+ * We can also login to django admin page via [http/localhost:8080/admin](http/localhost:8080/admin)
 
 # Pagination
-The API uses pagination with ten results per page. a link is generated to the next and previous pages. A total count of record is also shown on the page.
+The API uses pagination with ten results per page. a link is generated to the next and previous pages. A total count of records is also shown on the page.
 # Filtering and sorting
 The `usage/` endpoint can also be sorted in ascending and descending order in the following way:
 * `usage/?sort=asc` for ascending the usage_at the field.
