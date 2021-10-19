@@ -11,4 +11,26 @@ The base URL for the REST API is `http://localhost:8080/api/`. The API has the f
 | token/      | With the help of this endpoint you can log in with the users that are already created in the system. once you provide your `username` and `password` in a JSON format, you can send the data with `post` method. the API will respond with `refresh` and `access` tokens. use the access token to access other endpoints. once the access token is expired you can get another one with a refresh token.        |
 | token/refresh/   | Refresh endpoint accepts only post request. you can send your { "refresh":"refresh token"}  object to the endpoint. it will respond with a new access token.  if the refresh token is invalidated then you need to relogin.  | 
 |usage/ | is a get endpoint that will return a list of carbon usage objects. |
-| usage/add/| requires post method to add new object of carbon usage data|
+| usage/add/| requires post method to add a new object of carbon usage data|
+| usage/update/id/ | updates a specific record with put method.|
+| usage/delete/id/ | deletes a specific record with delete method. |
+|usage/type/ | returns a list of usageType objects. |
+| usage/type/add/ | add a new type with post method |
+| usage/type/update/id/| updates a specific usageType record|
+| usage/type/delete/id/| deletes a specific usageType record|
+| user/| returns a list of user records |
+| user/add| adds a user object with post method |
+| user/update/id/ | update a specific user with put method |
+| user/delete/id/ | delete a specific user with delete method |
+
+# Authentication
+* Django Rest Framework simple JWT token authentication enables users to access resources with tokens. Users needs to login first and receive the refresh and access tokens to access the endpoints.
+
+# Pagination
+The API uses pagination with ten results per page. a link is generated to the next and previous pages. A total count of record is also shown on the page.
+# Filtering and sorting
+The `usage/` endpoint can also be sorted in ascending and descending order in the following way:
+* `usage/?sort=asc` for ascending the usage_at the field.
+* `usage/?sort=desc` for descending the usage_at the field.
+* `usage/?startdate=date&enddate=date` used for filtering on the date field.
+
